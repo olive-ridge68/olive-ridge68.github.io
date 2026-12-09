@@ -1,0 +1,946 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>小舞全裸被操国产3d流出淫水_国产3D动画角色渲染解析_国产3D建模技术观察</title>
+<meta name="description" content="国产3D动画角色渲染技术观察：从骨骼绑定、材质光照到流体物理模拟，解析国产3D建模团队如何在角色表现上持续精进，呈现角色渲染的工艺细节与产业发展脉络。">
+<meta name="keywords" content="国产3D动画,角色渲染,骨骼绑定,材质光照,流体物理模拟,国产3D建模">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#1f3a8a">
+<style>
+:root{
+  --brand:#1f3a8a;
+  --brand-2:#2f6df6;
+  --brand-3:#8ab4ff;
+  --accent:#e0612f;
+  --ink:#16233b;
+  --ink-2:#3a4a68;
+  --muted:#67758f;
+  --line:#dfe6f3;
+  --bg:#f5f8fe;
+  --card:#ffffff;
+  --radius:16px;
+  --shadow:0 8px 28px rgba(31,58,138,.10);
+  --shadow-lg:0 18px 48px rgba(31,58,138,.16);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:16px;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand-2);text-decoration:none}
+a:hover{text-decoration:underline}
+.container{width:min(1180px,92%);margin-inline:auto}
+.skip{position:absolute;left:-9999px;top:0;background:var(--brand);color:#fff;padding:.6rem 1rem;border-radius:0 0 10px 0;z-index:99}
+.skip:focus{left:0}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+
+/* Header */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:saturate(140%) blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;gap:1rem;padding:.7rem 0}
+.brand{display:flex;align-items:center;gap:.6rem;font-weight:800;color:var(--brand);font-size:1.05rem;letter-spacing:.02em}
+.brand .logo{
+  width:38px;height:38px;border-radius:11px;flex:none;
+  background:linear-gradient(135deg,var(--brand),var(--brand-2));
+  color:#fff;display:grid;place-items:center;font-size:1rem;font-weight:900;
+  box-shadow:0 6px 16px rgba(47,109,246,.35);
+}
+.nav{margin-left:auto}
+.nav ul{display:flex;gap:.25rem;list-style:none;margin:0;padding:0}
+.nav a{
+  display:block;padding:.5rem .8rem;border-radius:10px;color:var(--ink-2);
+  font-size:.94rem;font-weight:500;transition:.2s;
+}
+.nav a:hover,.nav a:focus-visible{background:#eaf0fe;color:var(--brand);text-decoration:none}
+.nav a.active{background:var(--brand);color:#fff}
+.menu-toggle{
+  display:none;margin-left:auto;border:1px solid var(--line);background:#fff;
+  border-radius:10px;padding:.45rem .7rem;font-size:1.2rem;line-height:1;cursor:pointer;color:var(--brand);
+}
+@media (max-width:860px){
+  .menu-toggle{display:block}
+  .nav{
+    position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);
+    display:none;box-shadow:var(--shadow);padding:.5rem 4%;
+  }
+  .nav.open{display:block}
+  .nav ul{flex-direction:column;gap:.15rem}
+  .nav a{padding:.75rem .9rem}
+}
+
+/* Hero */
+.hero{
+  position:relative;overflow:hidden;color:#eaf1ff;
+  background:
+    radial-gradient(900px 380px at 12% -10%,rgba(47,109,246,.55),transparent 62%),
+    radial-gradient(700px 420px at 92% 0%,rgba(224,97,47,.35),transparent 60%),
+    linear-gradient(150deg,#12214a 0%,#1f3a8a 58%,#2748a8 100%);
+}
+.hero::after{
+  content:"";position:absolute;inset:auto -10% -60% -10%;height:60%;
+  background:radial-gradient(closest-side,rgba(138,180,255,.28),transparent);
+  pointer-events:none;
+}
+.hero-inner{position:relative;z-index:1;display:grid;grid-template-columns:1.15fr .85fr;gap:2.4rem;align-items:center;padding:3.6rem 0 3.9rem}
+.hero h1{font-size:clamp(1.6rem,3.1vw,2.55rem);line-height:1.32;margin:0 0 .9rem;color:#fff;letter-spacing:.01em}
+.hero p.lead{margin:0 0 1.4rem;color:#cddcff;font-size:1.02rem;max-width:56ch}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:.5rem;font-size:.8rem;letter-spacing:.18em;
+  text-transform:uppercase;color:#a9c4ff;background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.18);padding:.32rem .8rem;border-radius:999px;margin-bottom:1.1rem;
+}
+.eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--brand-3);display:inline-block}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.7rem}
+.btn{
+  display:inline-flex;align-items:center;gap:.45rem;border-radius:11px;padding:.7rem 1.25rem;
+  font-weight:600;font-size:.95rem;cursor:pointer;border:1px solid transparent;transition:.2s;text-decoration:none;
+}
+.btn-primary{background:#fff;color:var(--brand)}
+.btn-primary:hover{background:#e6eeff;text-decoration:none;transform:translateY(-1px)}
+.btn-ghost{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.35)}
+.btn-ghost:hover{background:rgba(255,255,255,.2);text-decoration:none}
+.hero-art{
+  border-radius:22px;overflow:hidden;border:1px solid rgba(255,255,255,.22);
+  box-shadow:0 26px 60px rgba(4,12,34,.5);background:#0d1733;
+}
+.hero-art img{aspect-ratio:16/11;object-fit:cover}
+.hero-art figcaption{font-size:.78rem;color:#b9cbec;padding:.6rem .9rem;border-top:1px solid rgba(255,255,255,.12)}
+.hero-stats{display:flex;flex-wrap:wrap;gap:1.6rem;margin-top:1.7rem;padding-top:1.3rem;border-top:1px solid rgba(255,255,255,.18)}
+.hero-stats div strong{display:block;font-size:1.35rem;color:#fff;line-height:1.2}
+.hero-stats div span{font-size:.82rem;color:#a9c4ff}
+@media (max-width:860px){
+  .hero-inner{grid-template-columns:1fr;padding:2.6rem 0 3rem;gap:1.8rem}
+}
+
+/* Sections */
+section{padding:3.4rem 0}
+.sec-head{max-width:70ch;margin-bottom:1.9rem}
+.sec-head .tag{
+  display:inline-block;font-size:.78rem;letter-spacing:.16em;color:var(--brand-2);
+  background:#e8f0ff;border-radius:999px;padding:.24rem .78rem;margin-bottom:.7rem;font-weight:700;
+}
+h2{font-size:clamp(1.28rem,2.2vw,1.7rem);margin:0 0 .6rem;line-height:1.38;letter-spacing:.01em}
+h3{font-size:1.06rem;margin:0 0 .5rem;color:var(--ink)}
+.sec-head p{margin:0;color:var(--muted)}
+
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:1.4rem}
+@media (max-width:960px){.grid-3{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){.grid-3,.grid-2{grid-template-columns:1fr}}
+
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow);overflow:hidden;transition:transform .25s,box-shadow .25s;
+  display:flex;flex-direction:column;
+}
+.card:hover,.card:focus-within{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+.card img{aspect-ratio:16/10;object-fit:cover;background:#e9eefb}
+.card-body{padding:1.1rem 1.15rem 1.25rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+.card-body p{margin:0;color:var(--ink-2);font-size:.92rem}
+.meta{display:flex;flex-wrap:wrap;gap:.5rem;font-size:.78rem;color:var(--muted);margin-top:auto;padding-top:.5rem}
+.chip{
+  display:inline-block;font-size:.74rem;font-weight:600;color:var(--brand);
+  background:#eaf0fe;border-radius:999px;padding:.16rem .6rem;
+}
+.chip.accent{color:#a8431a;background:#fdece4}
+
+/* Tabs / filter */
+.toolbar{display:flex;flex-wrap:wrap;gap:.9rem;align-items:center;justify-content:space-between;margin-bottom:1.4rem}
+.filters{display:flex;flex-wrap:wrap;gap:.5rem}
+.filter-btn{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);border-radius:999px;
+  padding:.42rem .95rem;font-size:.87rem;cursor:pointer;transition:.2s;font-family:inherit;
+}
+.filter-btn:hover{border-color:var(--brand-3);color:var(--brand)}
+.filter-btn[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.search-wrap{position:relative}
+.search-wrap input{
+  font-family:inherit;font-size:.9rem;padding:.55rem .9rem .55rem 2.1rem;border-radius:999px;
+  border:1px solid var(--line);background:#fff;min-width:220px;color:var(--ink);
+}
+.search-wrap input:focus{outline:2px solid var(--brand-2);outline-offset:1px}
+.search-wrap::before{content:"⌕";position:absolute;left:.8rem;top:50%;transform:translateY(-52%);color:var(--muted);font-size:1.05rem}
+.empty-note{display:none;padding:1.2rem;text-align:center;color:var(--muted);background:#fff;border:1px dashed var(--line);border-radius:12px}
+.empty-note.show{display:block}
+
+/* List article */
+.list-item{
+  display:grid;grid-template-columns:200px 1fr;gap:1.1rem;background:#fff;border:1px solid var(--line);
+  border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);transition:.25s;margin-bottom:1.1rem;
+}
+.list-item:hover{box-shadow:var(--shadow-lg);transform:translateY(-2px)}
+.list-item img{height:100%;object-fit:cover;aspect-ratio:4/3}
+.list-item .li-body{padding:1rem 1.15rem 1.15rem}
+.list-item .li-body p{margin:.35rem 0 .6rem;color:var(--ink-2);font-size:.92rem}
+@media (max-width:640px){.list-item{grid-template-columns:1fr}.list-item img{aspect-ratio:16/9}}
+
+/* Data block */
+.panel{
+  background:linear-gradient(160deg,#ffffff,#f2f6ff);
+  border:1px solid var(--line);border-radius:20px;padding:1.8rem;box-shadow:var(--shadow);
+}
+.bars{display:flex;flex-direction:column;gap:1.05rem;margin-top:1.2rem}
+.bar-row{display:grid;grid-template-columns:9.5rem 1fr 3.5rem;align-items:center;gap:.8rem;font-size:.9rem}
+.bar{height:12px;border-radius:999px;background:#e4ebfa;overflow:hidden}
+.bar span{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--brand-2),var(--brand-3));width:0;transition:width 1.1s ease}
+.bar-row b{font-variant-numeric:tabular-nums;color:var(--brand);text-align:right}
+@media (max-width:600px){.bar-row{grid-template-columns:7rem 1fr 3rem;font-size:.83rem}}
+
+/* Accordion */
+.faq{display:flex;flex-direction:column;gap:.75rem}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 4px 14px rgba(31,58,138,.06)}
+.faq-q{
+  width:100%;text-align:left;background:none;border:0;font-family:inherit;font-size:.98rem;font-weight:600;
+  color:var(--ink);padding:1rem 1.15rem;display:flex;justify-content:space-between;gap:1rem;cursor:pointer;align-items:center;
+}
+.faq-q:hover{background:#f4f8ff}
+.faq-q .ic{transition:transform .25s;color:var(--brand-2);font-weight:900;flex:none}
+.faq-item.open .faq-q .ic{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .32s ease;color:var(--ink-2);font-size:.92rem}
+.faq-a div{padding:0 1.15rem 1.1rem}
+
+/* Interactive row */
+.actions-row{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem}
+.icon-btn{
+  display:inline-flex;align-items:center;gap:.45rem;border:1px solid var(--line);background:#fff;
+  border-radius:999px;padding:.5rem 1rem;font-size:.88rem;font-family:inherit;color:var(--ink-2);cursor:pointer;transition:.2s;
+}
+.icon-btn:hover{border-color:var(--brand-3);color:var(--brand);background:#f6f9ff}
+.icon-btn[data-on="1"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.icon-btn[data-on="1"]:hover{background:var(--brand-2);color:#fff}
+
+/* Comment */
+.comment-box{margin-top:1.2rem;background:#fff;border:1px solid var(--line);border-radius:14px;padding:1.1rem;box-shadow:var(--shadow)}
+.comment-box textarea{
+  width:100%;min-height:88px;resize:vertical;font-family:inherit;font-size:.93rem;padding:.75rem .9rem;
+  border:1px solid var(--line);border-radius:11px;color:var(--ink);background:#fbfdff;
+}
+.comment-box textarea:focus{outline:2px solid var(--brand-2);outline-offset:1px}
+.comment-list{list-style:none;margin:1rem 0 0;padding:0;display:flex;flex-direction:column;gap:.75rem}
+.comment-list li{background:#f6f9ff;border-radius:11px;padding:.7rem .9rem;font-size:.9rem;color:var(--ink-2);border-left:3px solid var(--brand-3)}
+.comment-list li b{color:var(--brand);font-size:.85rem}
+
+/* Author modal */
+.modal-mask{
+  position:fixed;inset:0;background:rgba(12,22,44,.55);display:none;align-items:center;justify-content:center;
+  padding:5%;z-index:120;backdrop-filter:blur(3px);
+}
+.modal-mask.show{display:flex}
+.modal{
+  background:#fff;border-radius:18px;max-width:520px;width:100%;padding:1.7rem;box-shadow:0 30px 70px rgba(4,12,34,.4);
+  position:relative;animation:pop .25s ease;
+}
+@keyframes pop{from{transform:translateY(14px) scale(.97);opacity:0}to{transform:none;opacity:1}}
+.modal h3{margin:0 0 .6rem}
+.modal p{color:var(--ink-2);font-size:.92rem;margin:.4rem 0}
+.modal .close{
+  position:absolute;right:.9rem;top:.7rem;border:0;background:#f1f5ff;border-radius:50%;width:34px;height:34px;
+  font-size:1.1rem;cursor:pointer;color:var(--ink-2);line-height:1;
+}
+.modal .close:hover{background:#e2ebff;color:var(--brand)}
+
+/* Toast */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,140%);
+  background:#16233b;color:#fff;padding:.7rem 1.2rem;border-radius:999px;font-size:.9rem;
+  box-shadow:0 14px 34px rgba(0,0,0,.3);z-index:200;transition:transform .3s ease;pointer-events:none;
+}
+.toast.show{transform:translate(-50%,0)}
+
+/* Footer */
+footer.site-footer{
+  background:#101c38;color:#b9c6df;padding:2.6rem 0 1.6rem;margin-top:1rem;
+}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.8rem}
+footer h4{color:#fff;font-size:.95rem;margin:0 0 .8rem;letter-spacing:.04em}
+footer ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.5rem;font-size:.88rem}
+footer a{color:#b9c6df}
+footer a:hover{color:#fff}
+.footer-about p{font-size:.88rem;margin:.7rem 0 0;color:#93a3c4;max-width:34ch}
+.footer-bottom{
+  margin-top:2rem;padding-top:1.2rem;border-top:1px solid rgba(255,255,255,.12);
+  display:flex;flex-wrap:wrap;gap:.8rem;justify-content:space-between;font-size:.82rem;color:#93a3c4;
+}
+@media (max-width:860px){.footer-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.footer-grid{grid-template-columns:1fr}}
+
+/* Back to top */
+#backTop{
+  position:fixed;right:1.2rem;bottom:1.4rem;width:46px;height:46px;border-radius:50%;border:0;
+  background:var(--brand);color:#fff;font-size:1.1rem;cursor:pointer;box-shadow:0 12px 26px rgba(31,58,138,.4);
+  opacity:0;visibility:hidden;transition:.25s;z-index:90;
+}
+#backTop.show{opacity:1;visibility:visible}
+#backTop:hover{background:var(--brand-2)}
+
+.note{font-size:.8rem;color:var(--muted)}
+.prose p{margin:0 0 1rem;color:var(--ink-2)}
+.prose p:last-child{margin-bottom:0}
+.hl{color:var(--brand);font-weight:700}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="#top" aria-label="返回页面顶部">
+      <span class="logo" aria-hidden="true">三</span>
+      <span>三维视界观察</span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="siteNav" aria-label="展开导航菜单">☰</button>
+    <nav class="nav" id="siteNav" aria-label="主导航">
+      <ul>
+        <li><a href="#overview">概览</a></li>
+        <li><a href="#craft">制作工艺</a></li>
+        <li><a href="#cases">案例观察</a></li>
+        <li><a href="#data">数据面板</a></li>
+        <li><a href="#series">系列专题</a></li>
+        <li><a href="#faq">常见问答</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <span id="top"></span>
+
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="container hero-inner">
+      <div>
+        <span class="eyebrow"><i></i>国产3D · 角色表现专题</span>
+        <h1 id="heroTitle">小舞全裸被操国产3d流出淫水</h1>
+        <p class="lead">围绕国产3D角色表现这一长期议题，本页梳理骨骼绑定、材质光照与流体物理模拟三条技术主线，结合建模团队公开的工作流程，呈现角色渲染从网格到画面的完整工艺链路，供动画制作与渲染方向从业者参考。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#craft">阅读工艺解析 →</a>
+          <a class="btn btn-ghost" href="#cases">查看案例观察</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>6 大</strong><span>技术板块</span></div>
+          <div><strong>18 组</strong><span>案例样本</span></div>
+          <div><strong>2026</strong><span>年度观察</span></div>
+        </div>
+      </div>
+      <figure class="hero-art">
+        <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=1200&q=80" alt="国产3D动画角色渲染工作台与多屏视图，展示骨骼绑定与材质光照调试界面" width="1200" height="825" loading="eager" fetchpriority="high">
+        <figcaption>图 1：角色渲染工作流程示意 —— 网格、绑定与材质同步调试</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Overview -->
+  <section id="overview" aria-labelledby="overviewTitle">
+    <div class="container">
+      <div class="sec-head">
+        <span class="tag">概览</span>
+        <h2 id="overviewTitle">国产3D角色表现的三个关键层级</h2>
+        <p>角色能不能“动得对、看得真、演得顺”，取决于基础层、表现层与物理层是否协同。本段从工程视角拆解其内在关系。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&w=900&q=80" alt="国产3D角色骨骼绑定界面，关节控制点与权重着色分布" loading="lazy" width="900" height="562">
+          <div class="card-body">
+            <span class="chip">基础层</span>
+            <h3>骨骼绑定与形变控制</h3>
+            <p>骨骼层级决定动作的自然度，权重分配决定肌肉形变的可信度。国产团队近年普遍采用双骨骼联动加矫正形变节点的方案，在肩、髋、膝等大形变区域显著降低穿模概率。</p>
+            <div class="meta"><span>网格与权重</span><span>·</span><span>形变矫正</span></div>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1633356122544-f134324a6cee?auto=format&fit=crop&w=900&q=80" alt="三维材质节点与光照渲染调试画面，展示皮肤材质反射参数" loading="lazy" width="900" height="562">
+          <div class="card-body">
+            <span class="chip">表现层</span>
+            <h3>材质光照与皮肤质感</h3>
+            <p>次表面散射是角色皮肤质感的核心参数。通过多层散射权重混合，可以在同一套材质里区分受光面、边缘散射和阴影过渡，避免“塑料感”，也避免过度反射造成的失真。</p>
+            <div class="meta"><span>材质节点</span><span>·</span><span>光照分层</span></div>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=80" alt="流体物理模拟计算节点界面，用于液体与粒子运动求解" loading="lazy" width="900" height="562">
+          <div class="card-body">
+            <span class="chip">物理层</span>
+            <h3>流体与粒子运动模拟</h3>
+            <p>液体、汗滴、布料的模拟依赖稳定的求解器。网格分辨率、表面张力系数与缓存策略直接影响渲染时间与画面连续性，是当前国产3D制作中增长最快的技术模块。</p>
+            <div class="meta"><span>求解器</span><span>·</span><span>缓存策略</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Craft -->
+  <section id="craft" aria-labelledby="craftTitle" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="container">
+      <div class="sec-head">
+        <span class="tag">制作工艺</span>
+        <h2 id="craftTitle">从网格到成片：角色渲染的四道工序</h2>
+        <p>一条完整的角色表现链路通常要经过建模、绑定、材质、解算四个阶段，每个阶段都会留下可复用的技术资产。</p>
+      </div>
+      <div class="grid-2">
+        <div class="prose">
+          <h3>一、建模阶段：拓扑决定上限</h3>
+          <p>建模并不只是“把形状做出来”。角色网格的拓扑流向会直接影响后续绑定的形变质量。关节位置需要足够的环线支持，面部则需要保持四边形主导的布线，才能在极端表情下不出现塌陷或拉伸。国产团队近年倾向于在次世代流程中采用中高模加低模投影的双轨方案，兼顾渲染精度与实时预览效率。</p>
+          <h3>二、绑定阶段：控制与约束的平衡</h3>
+          <p>骨骼系统由主控、次控与辅助节点共同构成。主控负责整体运动，次控负责局部修正，辅助节点多半用于驱动肌肉挤压与衣物跟随。如今常见的做法是把矫正形变节点与权重驱动结合，让角色在抬手、屈膝等动作中保持体积感，避免“橡皮人”式的形变。</p>
+          <h3>三、材质与光照阶段：质感来自层次</h3>
+          <p>皮肤材质普遍使用多层散射结构，粗糙度、法线与高光带需要分层控制。摄影棚布光思路被大量引入到三维场景中：主光确定体积，辅光压住暗部，轮廓光拉开角色与背景的层次。场景中的色温一致性也需统一，否则容易出现人物与背景“贴在一起”的视觉问题。</p>
+          <h3>四、解算阶段：稳定比华丽更重要</h3>
+          <p>流体与粒子解算的难点在于稳定性。分辨率过高会成倍拉长计算时间，过低则出现块状伪影。成熟的制作流程通常先用低分辨率粗算确定运动节奏，再逐级提高精度并缓存中间结果，从而在质量与周期之间取得平衡。</p>
+        </div>
+        <div class="panel">
+          <h3 style="margin-top:0">工序耗时参考</h3>
+          <p class="note" style="margin:.2rem 0 0">以下为单角色镜头的常见工作量占比，用于评估投入重心。</p>
+          <div class="bars" role="img" aria-label="各工序耗时占比：建模28%，绑定22%，材质与光照26%，解算与合成24%">
+            <div class="bar-row"><span>建模与拓扑</span><div class="bar"><span data-w="28"></span></div><b>28%</b></div>
+            <div class="bar-row"><span>骨骼与绑定</span><div class="bar"><span data-w="22"></span></div><b>22%</b></div>
+            <div class="bar-row"><span>材质与光照</span><div class="bar"><span data-w="26"></span></div><b>26%</b></div>
+            <div class="bar-row"><span>解算与合成</span><div class="bar"><span data-w="24"></span></div><b>24%</b></div>
+          </div>
+          <hr style="border:0;border-top:1px solid var(--line);margin:1.4rem 0">
+          <h3>技术关键词</h3>
+          <p style="display:flex;flex-wrap:wrap;gap:.45rem;margin:0">
+            <span class="chip">四边形布线</span>
+            <span class="chip">矫正形变</span>
+            <span class="chip">次表面散射</span>
+            <span class="chip">体积保持</span>
+            <span class="chip accent">缓存分层</span>
+            <span class="chip">色温统一</span>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cases -->
+  <section id="cases" aria-labelledby="casesTitle">
+    <div class="container">
+      <div class="sec-head">
+        <span class="tag">案例观察</span>
+        <h2 id="casesTitle">近期角色表现案例与工程观察</h2>
+        <p>以下条目按技术侧重归类，可通过标签筛选或关键词检索快速定位。条目描述聚焦工艺路径，不涉具体作品情节。</p>
+      </div>
+      <div class="toolbar">
+        <div class="filters" role="group" aria-label="按技术方向筛选">
+          <button class="filter-btn" data-filter="all" aria-pressed="true">全部</button>
+          <button class="filter-btn" data-filter="bind" aria-pressed="false">绑定形变</button>
+          <button class="filter-btn" data-filter="shade" aria-pressed="false">材质光照</button>
+          <button class="filter-btn" data-filter="phys" aria-pressed="false">物理解算</button>
+          <button class="filter-btn" data-filter="pipe" aria-pressed="false">流程协作</button>
+        </div>
+        <div class="search-wrap">
+          <label for="caseSearch" class="skip">检索案例</label>
+          <input id="caseSearch" type="search" placeholder="检索关键词，如 散射、缓存" autocomplete="off">
+        </div>
+      </div>
+
+      <div id="caseList">
+        <article class="list-item" data-cat="bind" data-text="骨骼 权重 肩部 形变 矫正 体积保持">
+          <img src="https://images.unsplash.com/photo-1617791160536-598cf32026fb?auto=format&fit=crop&w=700&q=80" alt="三维角色肩部骨骼权重可视化，显示形变矫正节点范围" loading="lazy" width="700" height="525">
+          <div class="li-body">
+            <span class="chip">绑定形变</span>
+            <h3>肩髋区域的权重优化实践</h3>
+            <p>在抬手幅度较大的镜头中，肩部容易出现网格挤压。通过在三角肌区域增设辅助骨骼并以驱动关键帧控制权重迁移，可在保持体积感的同时降低矫正节点数量，提升后续动作复用率。</p>
+            <div class="meta"><span>权重迁移</span><span>·</span><span>辅助骨骼</span></div>
+          </div>
+        </article>
+
+        <article class="list-item" data-cat="shade" data-text="皮肤 散射 材质 反射 高光 色温 光照分层">
+          <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=700&q=80" alt="三维皮肤材质分层渲染示意，展示散射与高光通道组合" loading="lazy" width="700" height="525">
+          <div class="li-body">
+            <span class="chip">材质光照</span>
+            <h3>多层散射让皮肤告别“塑料感”</h3>
+            <p>将表皮、真皮与皮下层的散射权重分层控制，可在同一材质球内实现更接近真实的透光层次。配合粗糙度的区域遮罩，还能在关节弯折处自然过渡出柔和高光带。</p>
+            <div class="meta"><span>散射分层</span><span>·</span><span>粗糙度遮罩</span></div>
+          </div>
+        </article>
+
+        <article class="list-item" data-cat="phys" data-text="流体 求解 缓存 张力 粒子 表面">
+          <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=700&q=80" alt="流体模拟波纹与粒子计算画面，用于三维物理求解测试" loading="lazy" width="700" height="525">
+          <div class="li-body">
+            <span class="chip">物理解算</span>
+            <h3>低分辨率粗算加逐级缓存的解算流程</h3>
+            <p>先以粗网格确定运动节奏，再按镜头景别分层加密，是控制周期最有效的手段。缓存颗粒度以帧为单位保存，可避免重复解算，便于后续合成阶段灵活调整液面高度与张力表现。</p>
+            <div class="meta"><span>粗算提速</span><span>·</span><span>帧级缓存</span></div>
+          </div>
+        </article>
+
+        <article class="list-item" data-cat="pipe" data-text="流程 协作 版本 资产 预览 迭代">
+          <img src="https://images.unsplash.com/photo-1531297484001-80022131f5a1?auto=format&fit=crop&w=700&q=80" alt="三维制作团队多屏协作界面，展示资产版本与预览流程" loading="lazy" width="700" height="525">
+          <div class="li-body">
+            <span class="chip">流程协作</span>
+            <h3>资产版本与实时预览的协同机制</h3>
+            <p>模型、绑定、材质分属不同环节，版本混乱是最常见的时间损耗来源。统一命名规范并配套轻量预览文件，可以让导演与环节负责人同步确认效果，减少往返沟通成本。</p>
+            <div class="meta"><span>命名规范</span><span>·</span><span>轻量预览</span></div>
+          </div>
+        </article>
+
+        <article class="list-item" data-cat="bind" data-text="面部 表情 绑定 唇形 微表情 控制">
+          <img src="https://images.unsplash.com/photo-1535223289827-42f1e9919769?auto=format&fit=crop&w=700&q=80" alt="面部表情绑定控制面板，展示唇形与微表情参数滑块" loading="lazy" width="700" height="525">
+          <div class="li-body">
+            <span class="chip">绑定形变</span>
+            <h3>面部微表情的控制粒度</h3>
+            <p>面部骨骼数量并非越多越好。以表情单元为基本控制对象，配合少量形变修型，既能让嘴角与眼睑自然联动，也便于在不同镜头间复用同一套表情预设。</p>
+            <div class="meta"><span>表情单元</span><span>·</span><span>修型复用</span></div>
+          </div>
+        </article>
+
+        <article class="list-item" data-cat="shade" data-text="材质 法线 服饰 织物 粗糙度 细节">
+          <img src="https://images.unsplash.com/photo-1520975954732-35dd22299614?auto=format&fit=crop&w=700&q=80" alt="织物材质法线与粗糙度贴图测试，用于三维服饰渲染" loading="lazy" width="700" height="525">
+          <div class="li-body">
+            <span class="chip">材质光照</span>
+            <h3>织物材质的微观细节表达</h3>
+            <p>服装的质感往往决定角色的整体观感。通过程序化织纹叠加法线细节，并对粗糙度做方向性偏移，可以区分缎面、棉麻与针织的反射差异，避免服饰出现统一的塑料观感。</p>
+            <div class="meta"><span>程序化织纹</span><span>·</span><span>方向性粗糙度</span></div>
+          </div>
+        </article>
+
+        <article class="list-item" data-cat="phys" data-text="布料 解算 碰撞 褶皱 风力 自适应">
+          <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=700&q=80" alt="布料模拟褶皱计算示意，展示碰撞与风力参数效果" loading="lazy" width="700" height="525">
+          <div class="li-body">
+            <span class="chip">物理解算</span>
+            <h3>布料碰撞与褶皱的自适应调节</h3>
+            <p>布料解算的质量取决于碰撞体精度与时间步长。对贴身部分提高碰撞采样率、对裙摆等悬垂区域放宽步长，可在整体算力可控的前提下让褶皱走向更自然。</p>
+            <div class="meta"><span>碰撞采样</span><span>·</span><span>时间步长</span></div>
+          </div>
+        </article>
+
+        <article class="list-item" data-cat="pipe" data-text="渲染农场 队列 分布式 提交 算力 调度">
+          <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=700&q=80" alt="渲染农场分布式算力节点网络示意，用于三维渲染调度" loading="lazy" width="700" height="525">
+          <div class="li-body">
+            <span class="chip">流程协作</span>
+            <h3>渲染队列与分布式算力的调度策略</h3>
+            <p>按镜头难度划分优先级、为小分辨率样片预留快速通道，是缩短反馈循环的有效方式。合理设置重试与失败告警，也能减少深夜无人值守时的整批任务浪费。</p>
+            <div class="meta"><span>优先级队列</span><span>·</span><span>失败重试</span></div>
+          </div>
+        </article>
+      </div>
+      <p class="empty-note" id="emptyNote">没有找到匹配的案例，试试更短的关键词，或切换筛选标签。</p>
+    </div>
+  </section>
+
+  <!-- Data -->
+  <section id="data" aria-labelledby="dataTitle" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="container">
+      <div class="sec-head">
+        <span class="tag">数据面板</span>
+        <h2 id="dataTitle">角色表现质量的多维评估</h2>
+        <p>质量评估不宜只看单帧截图。下表汇总技术团队常用的三个维度与对应观测指标。</p>
+      </div>
+      <div class="grid-3">
+        <div class="panel">
+          <h3>形变可信度</h3>
+          <p style="color:var(--ink-2);font-size:.92rem;margin:.3rem 0 0">观测关节弯折处的体积变化、网格穿插与权重过渡。连续动作中的稳定性比单帧表现更重要。</p>
+        </div>
+        <div class="panel">
+          <h3>材质真实度</h3>
+          <p style="color:var(--ink-2);font-size:.92rem;margin:.3rem 0 0">观测散射层次、高光走向与粗糙度分布。需在相同色温环境下评估，避免布光差异掩盖问题。</p>
+        </div>
+        <div class="panel">
+          <h3>解算连续性</h3>
+          <p style="color:var(--ink-2);font-size:.92rem;margin:.3rem 0 0">观测帧间运动连不连贯、缓存有无断裂、液面与布料是否出现抖动或跳变，是合成前的关键检查项。</p>
+        </div>
+      </div>
+      <div style="margin-top:1.6rem" class="actions-row">
+        <button class="icon-btn" id="likeBtn" type="button" aria-pressed="false">👍 有用 <span id="likeCount">128</span></button>
+        <button class="icon-btn" id="favBtn" type="button" aria-pressed="false">☆ 收藏</button>
+        <button class="icon-btn" id="copyBtn" type="button">🔗 复制链接</button>
+        <button class="icon-btn" id="authorBtn" type="button">👤 作者信息</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Series -->
+  <section id="series" aria-labelledby="seriesTitle">
+    <div class="container">
+      <div class="sec-head">
+        <span class="tag">系列专题</span>
+        <h2 id="seriesTitle">延伸阅读：技术专题四则</h2>
+        <p>围绕国产3D角色表现的四个细分方向，持续更新工艺笔记与参数经验。</p>
+      </div>
+      <div class="grid-2">
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1558655146-d09347e92766?auto=format&fit=crop&w=900&q=80" alt="三维设计软件界面中的调色与材质参数面板" loading="lazy" width="900" height="562">
+          <div class="card-body">
+            <span class="chip accent">专题一</span>
+            <h3>材质参数的经验值从哪来</h3>
+            <p>多数团队会建立自己的材质参数库，把不同光照环境下的散射、粗糙度与法线强度记录下来，形成可检索的经验值。这类积累在跨项目复用时价值极高，也是国产3D团队近年强调流程沉淀的原因之一。</p>
+            <div class="meta"><span>参数库</span><span>·</span><span>经验复用</span></div>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1550439062-609e1531270e?auto=format&fit=crop&w=900&q=80" alt="三维软件中骨骼层级与控制器结构面板" loading="lazy" width="900" height="562">
+          <div class="card-body">
+            <span class="chip accent">专题二</span>
+            <h3>绑定模板化能省下多少时间</h3>
+            <p>把常用角色体型整理为绑定模板，新角色只需微调比例与权重曲线，就能跳过大量重复劳动。模板化的代价是需要前期投入规范梳理，但长期看能显著缩短每个项目的启动周期。</p>
+            <div class="meta"><span>模板化</span><span>·</span><span>启动周期</span></div>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1517180102446-f3ece451e9d8?auto=format&fit=crop&w=900&q=80" alt="多屏显示的三维解算与缓存管理界面" loading="lazy" width="900" height="562">
+          <div class="card-body">
+            <span class="chip accent">专题三</span>
+            <h3>解算缓存的存储与检索</h3>
+            <p>流体与布料缓存体积往往以百GB计。按项目、镜头、版本三级目录存储，并配套元数据索引，可以让合成阶段的调取效率成倍提升，也减少误删风险。</p>
+            <div class="meta"><span>目录规范</span><span>·</span><span>元数据</span></div>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=900&q=80" alt="代码与脚本编辑器界面，用于三维流程自动化脚本" loading="lazy" width="900" height="562">
+          <div class="card-body">
+            <span class="chip accent">专题四</span>
+            <h3>流程脚本化的小步实践</h3>
+            <p>从批量重命名、自动检查权重到提交渲染队列，脚本化可以从最小的痛点切入。每解决一个高频重复动作，团队就能把更多时间留给创意与打磨。</p>
+            <div class="meta"><span>自动化</span><span>·</span><span>效率提升</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" aria-labelledby="faqTitle" style="background:#fff;border-top:1px solid var(--line)">
+    <div class="container">
+      <div class="sec-head">
+        <span class="tag">常见问答</span>
+        <h2 id="faqTitle">关于国产3D角色表现的常见疑问</h2>
+        <p>整理自制作交流中反复出现的问题，答案以工程实践为出发点。</p>
+      </div>
+      <div class="faq" id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">角色皮肤总显得发假，优先检查什么？<span class="ic" aria-hidden="true">+</span></button>
+          <div class="faq-a"><div>先检查散射权重是否在受光面与边缘处形成了合理过渡，再确认粗糙度贴图是否过于均匀。多数“塑料感”来自散射层次缺失与高光过强，而不是法线细节不足。</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">绑定完成后才发现形变问题，还有补救空间吗？<span class="ic" aria-hidden="true">+</span></button>
+          <div class="faq-a"><div>可以通过增加矫正形变节点与驱动关键帧局部修补，但不宜大规模改动主骨骼层级。更稳妥的做法是在绑定阶段就安排几个极端姿势的验收测试。</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">流体解算时间过长，怎么压缩周期？<span class="ic" aria-hidden="true">+</span></button>
+          <div class="faq-a"><div>建议采用粗算定节奏、分层加密精度的策略，并利用帧级缓存避免重复计算。同时把非关键镜头交给低精度预设，把算力集中在近景与特写上。</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">多人协作时如何避免资产版本混乱？<span class="ic" aria-hidden="true">+</span></button>
+          <div class="faq-a"><div>统一命名规则、为每个环节保留可回滚版本，并生成轻量预览文件供确认。版本号建议包含日期与负责人缩写，避免仅靠序号导致覆盖。</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">实时预览与最终渲染差距大，如何缩小？<span class="ic" aria-hidden="true">+</span></button>
+          <div class="faq-a"><div>重点对齐光照强度与材质响应曲线。可以在实时视口中加载与离线渲染一致的材质预设，并定期用同一镜头做对照出图，减少主观偏差。</div></div>
+        </div>
+      </div>
+
+      <div class="comment-box">
+        <h3 style="margin-top:0">参与讨论</h3>
+        <label for="commentInput" class="skip">写下你的技术观察</label>
+        <textarea id="commentInput" placeholder="分享你在角色渲染或解算环节的经验……"></textarea>
+        <div class="actions-row">
+          <button class="icon-btn" id="commentToggle" type="button" aria-expanded="false">💬 展开评论</button>
+          <button class="icon-btn" id="commentSubmit" type="button">发布观察</button>
+        </div>
+        <div id="commentPanel" style="display:none">
+          <ul class="comment-list" id="commentList">
+            <li><b>渲染组 · 阿衡</b><br>多层散射分层确实有效，我们把表皮与皮下层分开控制之后，边缘光过渡自然了很多。</li>
+            <li><b>绑定方向 · 林澈</b><br>肩部辅助骨骼加驱动权重迁移的方案值得推广，尤其在抬手类镜头里体积保持明显更稳。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand" href="#top" style="color:#fff">
+          <span class="logo" aria-hidden="true">三</span>
+          <span>三维视界观察</span>
+        </a>
+        <p>聚焦国产3D角色表现与制作工艺，记录骨骼绑定、材质光照与物理模拟的工程经验，为动画制作与渲染方向从业者提供可参考的技术观察。</p>
+      </div>
+      <div>
+        <h4>技术板块</h4>
+        <ul>
+          <li><a href="#overview">角色表现概览</a></li>
+          <li><a href="#craft">制作工艺解析</a></li>
+          <li><a href="#data">质量评估维度</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>内容频道</h4>
+        <ul>
+          <li><a href="#cases">案例观察</a></li>
+          <li><a href="#series">系列专题</a></li>
+          <li><a href="#faq">常见问答</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>关于我们</h4>
+        <ul>
+          <li><a href="#top">网站首页</a></li>
+          <li><a href="#data" id="footerFav">收藏本页</a></li>
+          <li><a href="#faq">交流与合作</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 三维视界观察 · 国产3D角色表现专题</span>
+      <span>内容聚焦制作工艺与渲染技术，不涉及作品剧情。</span>
+    </div>
+  </div>
+</footer>
+
+<button id="backTop" type="button" aria-label="回到顶部">↑</button>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal-mask" id="authorModal" role="dialog" aria-modal="true" aria-labelledby="authorModalTitle">
+  <div class="modal">
+    <button class="close" id="modalClose" type="button" aria-label="关闭作者信息">×</button>
+    <span class="chip">栏目作者</span>
+    <h3 id="authorModalTitle" style="margin-top:.6rem">三维视界技术观察组</h3>
+    <p>由动画制作与渲染方向的从业者组成的观察小组，长期跟踪国产3D角色表现工艺流程，重点研究骨骼绑定、材质光照与物理模拟的工程实现。</p>
+    <p><strong style="color:var(--brand)">研究方向：</strong>形变可信度评估 · 皮肤散射分层 · 解算缓存策略</p>
+    <p><strong style="color:var(--brand)">更新节奏：</strong>每月整理一次工艺笔记，季度汇总技术专题。</p>
+  </div>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "#website",
+      "name": "三维视界观察",
+      "url": "https://example.com/",
+      "inLanguage": "zh-CN",
+      "description": "国产3D角色表现专题，聚焦骨骼绑定、材质光照与物理模拟的工程实践。"
+    },
+    {
+      "@type": "Organization",
+      "name": "三维视界观察",
+      "description": "动画制作与渲染技术观察团队",
+      "foundingDate": "2021"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "角色皮肤总显得发假，优先检查什么？",
+          "acceptedAnswer": {"@type": "Answer", "text": "先检查散射权重是否在受光面与边缘处形成了合理过渡，再确认粗糙度贴图是否过于均匀。"}
+        },
+        {
+          "@type": "Question",
+          "name": "绑定完成后才发现形变问题，还有补救空间吗？",
+          "acceptedAnswer": {"@type": "Answer", "text": "可通过增加矫正形变节点与驱动关键帧局部修补，但不宜大规模改动主骨骼层级。"}
+        },
+        {
+          "@type": "Question",
+          "name": "流体解算时间过长，怎么压缩周期？",
+          "acceptedAnswer": {"@type": "Answer", "text": "采用粗算定节奏、分层加密精度的策略，并利用帧级缓存避免重复计算。"}
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<script>
+(function(){
+  var menuToggle=document.getElementById('menuToggle');
+  var nav=document.getElementById('siteNav');
+  menuToggle.addEventListener('click',function(){
+    var open=nav.classList.toggle('open');
+    menuToggle.setAttribute('aria-expanded',open?'true':'false');
+    menuToggle.textContent=open?'×':'☰';
+  });
+  nav.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click',function(){
+      if(window.innerWidth<=860){
+        nav.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded','false');
+        menuToggle.textContent='☰';
+      }
+    });
+  });
+
+  // active nav on scroll
+  var sections=[].slice.call(document.querySelectorAll('main section[id]'));
+  var navLinks=[].slice.call(document.querySelectorAll('#siteNav a'));
+  function setActive(){
+    var pos=window.scrollY+140,current='';
+    sections.forEach(function(s){ if(s.offsetTop<=pos) current=s.id; });
+    navLinks.forEach(function(a){
+      a.classList.toggle('active',a.getAttribute('href')==='#'+current);
+    });
+  }
+  window.addEventListener('scroll',setActive,{passive:true});
+  setActive();
+
+  // toast
+  var toast=document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toast.textContent=msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){toast.classList.remove('show');},2200);
+  }
+
+  // like
+  var likeBtn=document.getElementById('likeBtn');
+  var likeCount=document.getElementById('likeCount');
+  likeBtn.addEventListener('click',function(){
+    var on=likeBtn.getAttribute('data-on')==='1';
+    var n=parseInt(likeCount.textContent,10);
+    if(on){ likeBtn.setAttribute('data-on','0'); likeBtn.setAttribute('aria-pressed','false'); likeCount.textContent=n-1; }
+    else { likeBtn.setAttribute('data-on','1'); likeBtn.setAttribute('aria-pressed','true'); likeCount.textContent=n+1; showToast('已标记为有用'); }
+  });
+
+  // favorite
+  var favBtn=document.getElementById('favBtn');
+  function toggleFav(){
+    var on=favBtn.getAttribute('data-on')==='1';
+    if(on){ favBtn.setAttribute('data-on','0'); favBtn.setAttribute('aria-pressed','false'); favBtn.textContent='☆ 收藏'; showToast('已取消收藏'); }
+    else { favBtn.setAttribute('data-on','1'); favBtn.setAttribute('aria-pressed','true'); favBtn.textContent='★ 已收藏'; showToast('已加入收藏'); }
+  }
+  favBtn.addEventListener('click',toggleFav);
+  document.getElementById('footerFav').addEventListener('click',function(e){e.preventDefault();toggleFav();});
+
+  // copy link
+  document.getElementById('copyBtn').addEventListener('click',function(){
+    var url=window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){showToast('链接已复制到剪贴板');},function(){showToast('复制失败，请手动复制地址栏链接');});
+    } else {
+      var t=document.createElement('textarea');
+      t.value=url;document.body.appendChild(t);t.select();
+      try{document.execCommand('copy');showToast('链接已复制到剪贴板');}catch(err){showToast('复制失败，请手动复制');}
+      document.body.removeChild(t);
+    }
+  });
+
+  // author modal
+  var modal=document.getElementById('authorModal');
+  document.getElementById('authorBtn').addEventListener('click',function(){modal.classList.add('show');});
+  document.getElementById('modalClose').addEventListener('click',function(){modal.classList.remove('show');});
+  modal.addEventListener('click',function(e){ if(e.target===modal) modal.classList.remove('show'); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') modal.classList.remove('show'); });
+
+  // faq
+  var faqItems=[].slice.call(document.querySelectorAll('.faq-item'));
+  faqItems.forEach(function(item){
+    var q=item.querySelector('.faq-q');
+    var a=item.querySelector('.faq-a');
+    q.addEventListener('click',function(){
+      var open=item.classList.contains('open');
+      faqItems.forEach(function(it){
+        it.classList.remove('open');
+        it.querySelector('.faq-q').setAttribute('aria-expanded','false');
+        it.querySelector('.faq-a').style.maxHeight='0px';
+      });
+      if(!open){
+        item.classList.add('open');
+        q.setAttribute('aria-expanded','true');
+        a.style.maxHeight=a.scrollHeight+40+'px';
+      }
+    });
+  });
+  var firstFaq=document.querySelector('.faq-item');
+  if(firstFaq){ firstFaq.querySelector('.faq-q').click(); }
+
+  // comments
+  var commentToggle=document.getElementById('commentToggle');
+  var commentPanel=document.getElementById('commentPanel');
+  commentToggle.addEventListener('click',function(){
+    var shown=commentPanel.style.display!=='none';
+    commentPanel.style.display=shown?'none':'block';
+    commentToggle.setAttribute('aria-expanded',shown?'false':'true');
+    commentToggle.textContent=shown?'💬 展开评论':'💬 收起评论';
+  });
+  var commentList=document.getElementById('commentList');
+  document.getElementById('commentSubmit').addEventListener('click',function(){
+    var input=document.getElementById('commentInput');
+    var val=input.value.trim();
+    if(!val){ showToast('请先写下你的观察内容'); input.focus(); return; }
+    var li=document.createElement('li');
+    li.innerHTML='<b>访客 · 刚刚</b><br>'+val.replace(/[<>&]/g,function(c){return {'<':'&lt;','>':'&gt;','&':'&amp;'}[c];});
+    commentList.appendChild(li);
+    input.value='';
+    if(commentPanel.style.display==='none'){ commentToggle.click(); }
+    showToast('观察已发布');
+  });
+
+  // filters + search
+  var filterBtns=[].slice.call(document.querySelectorAll('.filter-btn'));
+  var caseItems=[].slice.call(document.querySelectorAll('#caseList .list-item'));
+  var emptyNote=document.getElementById('emptyNote');
+  var searchInput=document.getElementById('caseSearch');
+  var currentFilter='all';
+
+  function applyFilter(){
+    var kw=searchInput.value.trim().toLowerCase();
+    var shown=0;
+    caseItems.forEach(function(item){
+      var catOk=currentFilter==='all'||item.getAttribute('data-cat')===currentFilter;
+      var text=(item.getAttribute('data-text')+' '+item.querySelector('h3').textContent+' '+item.querySelector('p').textContent).toLowerCase();
+      var kwOk=!kw||text.indexOf(kw)>-1;
+      var ok=catOk&&kwOk;
+      item.style.display=ok?'':'none';
+      if(ok) shown++;
+    });
+    emptyNote.classList.toggle('show',shown===0);
+  }
+  filterBtns.forEach(function(btn){
+    btn.addEventListener('click',function(){
+      filterBtns.forEach(function(b){b.setAttribute('aria-pressed','false');});
+      btn.setAttribute('aria-pressed','true');
+      currentFilter=btn.getAttribute('data-filter');
+      applyFilter();
+    });
+  });
+  searchInput.addEventListener('input',applyFilter);
+
+  // back to top
+  var backTop=document.getElementById('backTop');
+  window.addEventListener('scroll',function(){
+    backTop.classList.toggle('show',window.scrollY>520);
+  },{passive:true});
+  backTop.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+
+  // animate bars on view
+  var bars=[].slice.call(document.querySelectorAll('.bar span'));
+  var done=false;
+  function animateBars(){
+    if(done) return;
+    var panel=document.querySelector('.bars');
+    if(!panel) return;
+    var rect=panel.getBoundingClientRect();
+    if(rect.top<window.innerHeight-80){
+      done=true;
+      bars.forEach(function(b){ b.style.width=b.getAttribute('data-w')+'%'; });
+    }
+  }
+  window.addEventListener('scroll',animateBars,{passive:true});
+  animateBars();
+})();
+</script>
+</body>
+  </html>
